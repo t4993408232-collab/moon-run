@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: moon-run
+    env: static
+    buildCommand: pip install pygbag pygame-ce && python -m pygbag --build --ume_block 0 main.py
+    staticPublishPath: build/web
+    headers:
+      - path: /*
+        name: Cross-Origin-Embedder-Policy
+        value: require-corp
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
